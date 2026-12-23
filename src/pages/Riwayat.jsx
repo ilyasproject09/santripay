@@ -276,6 +276,14 @@ export default function Riwayat() {
           )}
         </div>
       )}
+      <div className="flex justify-end mt-8">
+        <div className="text-center w-44">
+          <p className="text-xs text-gray-500 mb-10">Tanda tangan</p>
+          <div className="border-t border-gray-400 pt-1">
+            <p className="text-xs font-semibold text-gray-700">Bendahara</p>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }

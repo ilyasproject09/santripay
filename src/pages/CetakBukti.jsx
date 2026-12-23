@@ -55,6 +55,15 @@ export default function CetakBukti() {
           <button onClick={() => window.print()} className="no-print inline-flex items-center gap-1 px-4 py-2 bg-gradient-to-r from-green-500 to-green-600 text-white rounded-lg text-sm"><Printer size={16} /> Cetak</button>
         </div>
         <p className="mt-4 text-xs text-gray-400 text-center">Terima kasih. Simpan bukti ini sebagai tanda pembayaran.</p>
+        <div className="mt-8 flex justify-end">
+          <div className="text-center w-40">
+            <p className="text-xs text-gray-500 mb-10">Tanda tangan</p>
+            <div className="border-t border-gray-400 pt-1">
+              <p className="text-xs font-semibold text-gray-700">Bendahara</p>
+              <p className="text-xs text-gray-500">{admin}</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   )
