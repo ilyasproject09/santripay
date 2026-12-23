@@ -41,7 +41,7 @@ export default function Login() {
           <p className="text-sm text-gray-600 mt-1">Manajemen Pembayaran Uang Bulanan Santri</p>
           <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-xs text-green-700 border border-green-100">
             <Database size={12} />
-            {isSupabaseConfigured ? 'Terhubung ke Supabase' : 'Mode Demo (localStorage)'}
+            {isSupabaseConfigured ? 'Terhubung ke server' : 'Mode Demo (localStorage)'}
           </div>
         </div>
 
