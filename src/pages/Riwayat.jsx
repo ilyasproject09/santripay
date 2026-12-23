@@ -64,7 +64,7 @@ export default function Riwayat() {
         tagihan: t || null,
         pembayaran: pays,
         total: total,
-        sisa: t ? Math.max(0, Number(t.nominal) - total) : 0,
+        sisa: t ? Math.max(0, Number(t.nominal)) : 0,
       }
     })
   }, [months, santriTagihan, pembayaran])
@@ -225,7 +225,7 @@ export default function Riwayat() {
                 <Fragment key={r.bulan}>
                   <tr className="hover:bg-green-50/40 transition-colors">
                     <td data-label="Bulan" className="py-3 px-4 font-medium text-gray-900">{monthLabel(r.bulan)}</td>
-                    <td data-label="Nominal" className="py-3 px-4 text-gray-700">{r.tagihan ? 'Rp ' + fmt(r.tagihan.nominal) : <span className="text-gray-400">-</span>}</td>
+                    <td data-label="Nominal" className="py-3 px-4 text-gray-700">{r.tagihan ? 'Rp ' + fmt(Number(r.tagihan.nominal) + r.total) : <span className="text-gray-400">-</span>}</td>
                     <td data-label="Status" className="py-3 px-4">{statusBadge(r.tagihan ? r.tagihan.status : null)}</td>
                     <td data-label="Terbayar" className="py-3 px-4 text-green-700 font-medium">{r.tagihan ? 'Rp ' + fmt(r.total) : '-'}</td>
                     <td data-label="Sisa" className="py-3 px-4 text-red-600">{r.tagihan ? 'Rp ' + fmt(r.sisa) : '-'}</td>

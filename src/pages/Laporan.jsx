@@ -109,10 +109,10 @@ export default function Laporan() {
                   <td data-label="Santri" className="py-3 px-4 font-medium">{t.santri?.nama}</td>
                   <td data-label="NIS" className="py-3 px-4">{t.santri?.nis}</td>
                   <td data-label="Kelas" className="py-3 px-4">{t.santri?.kelas}</td>
-                  <td data-label="Nominal" className="py-3 px-4">Rp {fmt(t.nominal)}</td>
+                  <td data-label="Nominal" className="py-3 px-4">Rp {fmt(Number(t.nominal) + total)}</td>
                   <td data-label="Status" className="py-3 px-4">{t.status}</td>
                   <td data-label="Terbayar" className="py-3 px-4">Rp {fmt(total)}</td>
-                  <td data-label="Sisa" className="py-3 px-4">Rp {fmt(Number(t.nominal) - total)}</td>
+                  <td data-label="Sisa" className="py-3 px-4">Rp {fmt(Math.max(0, Number(t.nominal)))}</td>
                 </tr>
               )
             })}

@@ -42,10 +42,10 @@ export default function CetakBukti() {
           <Row label="Kelas" value={s?.kelas || '-'} />
           <Row label="Asrama" value={s?.asrama || '-'} />
           <Row label="Bulan Tagihan" value={t?.bulan?.slice(0, 7)} />
-          <Row label="Nominal Tagihan" value={`Rp ${fmt(t?.nominal)}`} />
+          <Row label="Nominal Tagihan" value={`Rp ${fmt(Number(t?.nominal) + total)}`} />
           <Row label="Jumlah Dibayar" value={`Rp ${fmt(p.jumlah)}`} />
           <Row label="Total Terbayar" value={`Rp ${fmt(total)}`} />
-          <Row label="Sisa" value={`Rp ${fmt(Number(t?.nominal) - total)}`} />
+          <Row label="Sisa" value={`Rp ${fmt(Math.max(0, Number(t?.nominal)))}`} />
           <Row label="Metode" value={p.metode} />
           <Row label="Tanggal Bayar" value={p.tanggal_bayar} />
           <Row label="Catatan" value={p.catatan || '-'} />
