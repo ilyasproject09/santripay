@@ -65,25 +65,15 @@ export default function Login() {
               </div>
             </div>
             {error && (
-              <div className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-4 py-3 space-y-1">
+              <div className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-4 py-3">
                 <div className="font-medium">{error}</div>
-                {isSupabaseConfigured && (
-                  <div className="text-xs text-red-500">
-                    Pastikan user admin sudah dibuat di Supabase (Authentication → Users) dan terdaftar di tabel profiles.
-                  </div>
-                )}
               </div>
             )}
             <button disabled={loading} className="btn-primary w-full justify-center">
               {loading ? 'Memproses...' : (<>Masuk <ArrowRight size={16} /></>)}
             </button>
           </form>
-          <div className="mt-6 pt-6 border-t border-gray-100 text-center space-y-1">
-            <p className="text-xs text-gray-400">Demo: admin@santripay.id / admin123</p>
-            {isSupabaseConfigured && (
-              <p className="text-xs text-gray-400">Jika Supabase user belum ada, login demo tetap bisa digunakan.</p>
-            )}
-          </div>
+          <div className="mt-6 pt-6 border-t border-gray-100" />
         </div>
       </div>
     </div>

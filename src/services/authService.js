@@ -17,9 +17,14 @@ export async function login(email, password) {
       const finalProfile = profile || { id: data.user.id, nama: email.split('@')[0], role: 'admin' }
       return { user: data.user, profile: finalProfile, mode: 'supabase' }
     } catch (err) {
-      // Tidak ada fallback ke mode demo saat Supabase aktif: cegah bypass login
-      // dengan kredensial demo yang diketahui publik.
-      throw new Error(err.message || 'Email atau password salah')
+      const msg = (err?.message || '').toLowerCase()
+      if (msg.includes('invalid login credentials') || msg.includes('invalid credentials')) {
+        throw new Error('Email atau password salah')
+      }
+      if (msg.includes('email not confirmed')) {
+        throw new Error('Email belum dikonfirmasi. Cek kotak masuk email Anda.')
+      }
+      throw new Error(err.message || 'Gagal login. Coba lagi.')
     }
   }
   const db = loadDb()
@@ -39,10 +44,7 @@ export async function logout() {
 
 export function getSession() {
   if (isSupabaseConfigured) {
-    try {
-      const raw = localStorage.getItem('santripay_session')
-      if (raw) return JSON.parse(raw)
-    } catch {}
+    // Abaikan session demo dari localStorage saat Supabase aktif
     return null
   }
   try {
@@ -62,8 +64,6 @@ export async function getCurrentProfile() {
         return { user, profile: profile || { id: user.id, nama: user.email?.split('@')[0], role: 'admin' }, mode: 'supabase' }
       }
     } catch {}
-    const s = getSession()
-    if (s) return s
     return null
   }
   return getSession()
