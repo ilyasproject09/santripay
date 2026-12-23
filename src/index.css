@@ -1,0 +1,59 @@
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #16a34a;
+  --color-primary-dark: #15803d;
+  --color-primary-light: #22c55e;
+  --color-sidebar: #0b1220;
+  --color-sidebar-hover: #162033;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --shadow-premium: 0 10px 40px -10px rgba(16, 185, 129, 0.15), 0 4px 12px -4px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.04), 0 8px 24px -8px rgba(0,0,0,0.06);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  @apply bg-gray-50 text-gray-900 antialiased;
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Premium scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Utility classes */
+@layer components {
+  .glass { background: rgba(255,255,255,0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .card { @apply bg-white rounded-2xl border border-gray-100 shadow-[var(--shadow-card)] transition-all duration-300; }
+  .card-hover { @apply hover:shadow-[var(--shadow-premium)] hover:-translate-y-0.5; }
+  .gradient-text { background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .gradient-bg { background: linear-gradient(135deg, #16a34a 0%, #22c55e 50%, #10b981 100%); }
+  .btn-primary { @apply inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-br from-green-500 via-green-600 to-emerald-600 shadow-lg shadow-green-500/25 hover:shadow-green-500/40 hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-50 disabled:hover:translate-y-0; }
+  .btn-ghost { @apply inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 hover:border-gray-300 transition-all duration-200; }
+  .input { @apply w-full border border-gray-200 bg-gray-50/50 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/30 focus:border-green-500 focus:bg-white transition-all duration-200; }
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.animate-fade-in { animation: fadeIn 0.4s ease-out both; }
+.animate-fade-in-delay { animation: fadeIn 0.4s ease-out 0.1s both; }
+
+@media print {
+  .no-print { display: none !important; }
+  .print-area { box-shadow: none !important; }
+  body { background: #fff !important; }
+  .card { box-shadow: none !important; border: 1px solid #e5e7eb !important; border-radius: 8px !important; }
+  main { padding: 0 !important; }
+  table { width: 100% !important; font-size: 9px !important; border-collapse: collapse !important; }
+  th, td { padding: 4px 6px !important; }
+  @page { size: auto; margin: 12mm; }
+}
